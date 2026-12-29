@@ -1,0 +1,359 @@
+{
+  "conditions": [
+    "Synthetic 3/3",
+    "AMI 2/2",
+    "AMI 3/3",
+    "AMI 4/4"
+  ],
+  "conditionMeta": {
+    "Synthetic 3/3": {
+      "label": "Synthetic 3/3",
+      "context": "LibriSpeech + WHAM! · 3 speakers in mixture · 3 in positive enrollment",
+      "ariaLabel": "Synthetic 3 mixture speakers, 3 enrollment speakers"
+    },
+    "AMI 2/2": {
+      "label": "AMI 2/2",
+      "context": "Real meeting (AMI) · 2 speakers in mixture · 2 in positive enrollment",
+      "ariaLabel": "AMI real meeting 2 mixture speakers, 2 enrollment speakers"
+    },
+    "AMI 3/3": {
+      "label": "AMI 3/3",
+      "context": "Real meeting (AMI) · 3 speakers in mixture · 3 in positive enrollment",
+      "ariaLabel": "AMI real meeting 3 mixture speakers, 3 enrollment speakers"
+    },
+    "AMI 4/4": {
+      "label": "AMI 4/4",
+      "context": "Real meeting (AMI) · 4 speakers in mixture · 4 in positive enrollment",
+      "ariaLabel": "AMI real meeting 4 mixture speakers, 4 enrollment speakers"
+    }
+  },
+  "defaultCondition": "Synthetic 3/3",
+  "tracks": [
+    {
+      "id": "mixture",
+      "name": "Mixture",
+      "desc": "Target + interference",
+      "group": "input"
+    },
+    {
+      "id": "positive",
+      "name": "Positive",
+      "desc": "Target present",
+      "group": "input",
+      "klass": "pos"
+    },
+    {
+      "id": "negative",
+      "name": "Negative",
+      "desc": "Target absent",
+      "group": "input",
+      "klass": "neg"
+    },
+    {
+      "id": "pnenroll",
+      "aliases": [
+        "xu"
+      ],
+      "name": "PNEnroll (Xu et al.)",
+      "desc": "Discriminative baseline",
+      "group": "output"
+    },
+    {
+      "id": "ours",
+      "name": "Ours",
+      "desc": "PN-conditioned flow",
+      "group": "output",
+      "klass": "ours"
+    },
+    {
+      "id": "ground_truth",
+      "aliases": [
+        "target",
+        "target_id"
+      ],
+      "name": "Target",
+      "desc": "Clean ground truth (6 s)",
+      "group": "output"
+    }
+  ],
+  "samples": {
+    "Synthetic 3/3": {
+      "S1": {
+        "label": "Sample S1 · Spk 5639",
+        "folder": "audio/synthetic-3-3/S1/",
+        "tracks": {
+          "ground_truth": "audio/synthetic-3-3/S1/ground_truth.wav",
+          "mixture": "audio/synthetic-3-3/S1/mixture.wav",
+          "negative": "audio/synthetic-3-3/S1/negative.wav",
+          "ours": "audio/synthetic-3-3/S1/ours.wav",
+          "pnenroll": "audio/synthetic-3-3/S1/pnenroll.wav",
+          "positive": "audio/synthetic-3-3/S1/positive.wav"
+        }
+      },
+      "S2": {
+        "label": "Sample S2 · Spk 672",
+        "folder": "audio/synthetic-3-3/S2/",
+        "tracks": {
+          "ground_truth": "audio/synthetic-3-3/S2/ground_truth.wav",
+          "mixture": "audio/synthetic-3-3/S2/mixture.wav",
+          "negative": "audio/synthetic-3-3/S2/negative.wav",
+          "ours": "audio/synthetic-3-3/S2/ours.wav",
+          "pnenroll": "audio/synthetic-3-3/S2/pnenroll.wav",
+          "positive": "audio/synthetic-3-3/S2/positive.wav"
+        }
+      },
+      "S3": {
+        "label": "Sample S3 · Spk 6829",
+        "folder": "audio/synthetic-3-3/S3/",
+        "tracks": {
+          "ground_truth": "audio/synthetic-3-3/S3/ground_truth.wav",
+          "mixture": "audio/synthetic-3-3/S3/mixture.wav",
+          "negative": "audio/synthetic-3-3/S3/negative.wav",
+          "ours": "audio/synthetic-3-3/S3/ours.wav",
+          "pnenroll": "audio/synthetic-3-3/S3/pnenroll.wav",
+          "positive": "audio/synthetic-3-3/S3/positive.wav"
+        }
+      },
+      "S4": {
+        "label": "Sample S4 · Spk 2094",
+        "folder": "audio/synthetic-3-3/S4/",
+        "tracks": {
+          "ground_truth": "audio/synthetic-3-3/S4/ground_truth.wav",
+          "mixture": "audio/synthetic-3-3/S4/mixture.wav",
+          "negative": "audio/synthetic-3-3/S4/negative.wav",
+          "ours": "audio/synthetic-3-3/S4/ours.wav",
+          "pnenroll": "audio/synthetic-3-3/S4/pnenroll.wav",
+          "positive": "audio/synthetic-3-3/S4/positive.wav"
+        }
+      },
+      "S5": {
+        "label": "Sample S5 · Spk 61",
+        "folder": "audio/synthetic-3-3/S5/",
+        "tracks": {
+          "ground_truth": "audio/synthetic-3-3/S5/ground_truth.wav",
+          "mixture": "audio/synthetic-3-3/S5/mixture.wav",
+          "negative": "audio/synthetic-3-3/S5/negative.wav",
+          "ours": "audio/synthetic-3-3/S5/ours.wav",
+          "pnenroll": "audio/synthetic-3-3/S5/pnenroll.wav",
+          "positive": "audio/synthetic-3-3/S5/positive.wav"
+        }
+      }
+    },
+    "AMI 2/2": {
+      "01": {
+        "label": "Sample 01 · IS1008b (Target D)",
+        "folder": "audio/ami-2-2/01/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-2-2/01/mixture.wav",
+          "negative": "audio/ami-2-2/01/negative.wav",
+          "ours": "audio/ami-2-2/01/ours.wav",
+          "pnenroll": "audio/ami-2-2/01/pnenroll.wav",
+          "positive": "audio/ami-2-2/01/positive.wav",
+          "ground_truth": "audio/ami-2-2/01/target_id.wav"
+        }
+      },
+      "06": {
+        "label": "Sample 02 · TS3008b (Target A)",
+        "folder": "audio/ami-2-2/06/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-2-2/06/mixture.wav",
+          "negative": "audio/ami-2-2/06/negative.wav",
+          "ours": "audio/ami-2-2/06/ours.wav",
+          "pnenroll": "audio/ami-2-2/06/pnenroll.wav",
+          "positive": "audio/ami-2-2/06/positive.wav",
+          "ground_truth": "audio/ami-2-2/06/target_id.wav"
+        }
+      },
+      "07": {
+        "label": "Sample 03 · IB4001 (Target A)",
+        "folder": "audio/ami-2-2/07/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-2-2/07/mixture.wav",
+          "negative": "audio/ami-2-2/07/negative.wav",
+          "ours": "audio/ami-2-2/07/ours.wav",
+          "pnenroll": "audio/ami-2-2/07/pnenroll.wav",
+          "positive": "audio/ami-2-2/07/positive.wav",
+          "ground_truth": "audio/ami-2-2/07/target_id.wav"
+        }
+      },
+      "08": {
+        "label": "Sample 04 · EN2009c (Target A)",
+        "folder": "audio/ami-2-2/08/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-2-2/08/mixture.wav",
+          "negative": "audio/ami-2-2/08/negative.wav",
+          "ours": "audio/ami-2-2/08/ours.wav",
+          "pnenroll": "audio/ami-2-2/08/pnenroll.wav",
+          "positive": "audio/ami-2-2/08/positive.wav",
+          "ground_truth": "audio/ami-2-2/08/target_id.wav"
+        }
+      },
+      "10": {
+        "label": "Sample 05 · IN1014 (Target D)",
+        "folder": "audio/ami-2-2/10/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-2-2/10/mixture.wav",
+          "negative": "audio/ami-2-2/10/negative.wav",
+          "ours": "audio/ami-2-2/10/ours.wav",
+          "pnenroll": "audio/ami-2-2/10/pnenroll.wav",
+          "positive": "audio/ami-2-2/10/positive.wav",
+          "ground_truth": "audio/ami-2-2/10/target_id.wav"
+        }
+      }
+    },
+    "AMI 3/3": {
+      "02": {
+        "label": "Sample 01 · IS1004d (Target B)",
+        "folder": "audio/ami-3-3/02/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-3-3/02/mixture.wav",
+          "negative": "audio/ami-3-3/02/negative.wav",
+          "ours": "audio/ami-3-3/02/ours.wav",
+          "pnenroll": "audio/ami-3-3/02/pnenroll.wav",
+          "positive": "audio/ami-3-3/02/positive.wav",
+          "ground_truth": "audio/ami-3-3/02/target_id.wav"
+        }
+      },
+      "03": {
+        "label": "Sample 02 · EN2006a (Target B)",
+        "folder": "audio/ami-3-3/03/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-3-3/03/mixture.wav",
+          "negative": "audio/ami-3-3/03/negative.wav",
+          "ours": "audio/ami-3-3/03/ours.wav",
+          "pnenroll": "audio/ami-3-3/03/pnenroll.wav",
+          "positive": "audio/ami-3-3/03/positive.wav",
+          "ground_truth": "audio/ami-3-3/03/target_id.wav"
+        }
+      },
+      "04": {
+        "label": "Sample 03 · IS1004d (Target C)",
+        "folder": "audio/ami-3-3/04/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-3-3/04/mixture.wav",
+          "negative": "audio/ami-3-3/04/negative.wav",
+          "ours": "audio/ami-3-3/04/ours.wav",
+          "pnenroll": "audio/ami-3-3/04/pnenroll.wav",
+          "positive": "audio/ami-3-3/04/positive.wav",
+          "ground_truth": "audio/ami-3-3/04/target_id.wav"
+        }
+      },
+      "05": {
+        "label": "Sample 04 · IN1007 (Target A)",
+        "folder": "audio/ami-3-3/05/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-3-3/05/mixture.wav",
+          "negative": "audio/ami-3-3/05/negative.wav",
+          "ours": "audio/ami-3-3/05/ours.wav",
+          "pnenroll": "audio/ami-3-3/05/pnenroll.wav",
+          "positive": "audio/ami-3-3/05/positive.wav",
+          "ground_truth": "audio/ami-3-3/05/target_id.wav"
+        }
+      },
+      "09": {
+        "label": "Sample 05 · TS3011d (Target B)",
+        "folder": "audio/ami-3-3/09/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-3-3/09/mixture.wav",
+          "negative": "audio/ami-3-3/09/negative.wav",
+          "ours": "audio/ami-3-3/09/ours.wav",
+          "pnenroll": "audio/ami-3-3/09/pnenroll.wav",
+          "positive": "audio/ami-3-3/09/positive.wav",
+          "ground_truth": "audio/ami-3-3/09/target_id.wav"
+        }
+      },
+      "11": {
+        "label": "Sample 06 · IS1008c (Target D)",
+        "folder": "audio/ami-3-3/11/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-3-3/11/mixture.wav",
+          "negative": "audio/ami-3-3/11/negative.wav",
+          "ours": "audio/ami-3-3/11/ours.wav",
+          "pnenroll": "audio/ami-3-3/11/pnenroll.wav",
+          "positive": "audio/ami-3-3/11/positive.wav",
+          "ground_truth": "audio/ami-3-3/11/target_id.wav"
+        }
+      }
+    },
+    "AMI 4/4": {
+      "12": {
+        "label": "Sample 01 · IB4010 (Target B)",
+        "folder": "audio/ami-4-4/12/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-4-4/12/mixture.wav",
+          "negative": "audio/ami-4-4/12/negative.wav",
+          "ours": "audio/ami-4-4/12/ours.wav",
+          "pnenroll": "audio/ami-4-4/12/pnenroll.wav",
+          "positive": "audio/ami-4-4/12/positive.wav",
+          "ground_truth": "audio/ami-4-4/12/target_id.wav"
+        }
+      },
+      "13": {
+        "label": "Sample 02 · TS3009b (Target A)",
+        "folder": "audio/ami-4-4/13/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-4-4/13/mixture.wav",
+          "negative": "audio/ami-4-4/13/negative.wav",
+          "ours": "audio/ami-4-4/13/ours.wav",
+          "pnenroll": "audio/ami-4-4/13/pnenroll.wav",
+          "positive": "audio/ami-4-4/13/positive.wav",
+          "ground_truth": "audio/ami-4-4/13/target_id.wav"
+        }
+      },
+      "14": {
+        "label": "Sample 03 · IB4010 (Target D)",
+        "folder": "audio/ami-4-4/14/",
+        "trackDescriptions": {
+          "ground_truth": "Target speaker ID ref (3 s)"
+        },
+        "tracks": {
+          "mixture": "audio/ami-4-4/14/mixture.wav",
+          "negative": "audio/ami-4-4/14/negative.wav",
+          "ours": "audio/ami-4-4/14/ours.wav",
+          "pnenroll": "audio/ami-4-4/14/pnenroll.wav",
+          "positive": "audio/ami-4-4/14/positive.wav",
+          "ground_truth": "audio/ami-4-4/14/target_id.wav"
+        }
+      }
+    }
+  }
+}

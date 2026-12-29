@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Research demo for Flow-Based Target Speaker Extraction with Positive and Negative Enrollments.">
+  <meta name="theme-color" content="#151515">
+  <title>PN-Flow TSE — Audio Demonstrations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261231">
+  <script src="app.js?v=20261231" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar container">
+      <a href="#top" class="wordmark">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        PN<span class="dim">/</span>FLOW
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#demo">Audio demo</a>
+        <a href="#citation">Cite</a>
+      </nav>
+      <a class="paper-link" href="https://arxiv.org/pdf/2612.45974" target="_blank" rel="noopener" id="paper-link">Paper PDF</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="overline"><span class="dash"></span> Target speaker extraction</p>
+        <h1>Flow-Based Target Speaker Extraction with <span class="accent">Positive and Negative Enrollments.</span></h1>
+        <p class="authors">GaRam Lee<sup>*</sup>, Jiseong Woo<sup>*</sup>, Jaehyun Ahn, Heeseung Kim<sup>†</sup></p>
+        <p class="affiliation">Department of AI, University of Seoul</p>
+        <p class="footnote">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
+        <div class="hero-actions">
+          <a href="#demo" class="primary-btn"><span class="play-icon" aria-hidden="true"></span> Listen to examples</a>
+          <a href="https://arxiv.org/abs/2612.45974" target="_blank" rel="noopener" class="secondary-btn">arXiv:2612.45974</a>
+          <a href="https://arxiv.org/pdf/2612.45974" target="_blank" rel="noopener" class="secondary-btn">Paper PDF</a>
+        </div>
+      </div>
+      <aside class="hero-aside" aria-label="Key research results">
+        <div class="stat">
+          <span class="stat-caption">SI-SNRi improvement</span>
+          <div class="stat-number mono">+2.32–2.41 <small>dB</small></div>
+          <span class="stat-note">Over the PN-Enrollment baseline</span>
+        </div>
+        <div class="stat">
+          <span class="stat-caption">Inference</span>
+          <div class="stat-number mono">1 <small>step</small></div>
+          <span class="stat-note">Single function evaluation</span>
+        </div>
+        <div class="stat">
+          <span class="stat-caption">Evaluation</span>
+          <div class="stat-number mono">20,000</div>
+          <span class="stat-note">Mixtures across four conditions</span>
+        </div>
+        <span class="stat-source">arXiv:2612.45974 · Table 1</span>
+      </aside>
+    </section>
+
+    <section id="abstract" class="section container abstract">
+      <div class="section-heading">
+        <h2>Abstract</h2>
+      </div>
+      <p>Clean, single-speaker enrollment is difficult to obtain in noisy real-world environments. Our approach identifies the target speaker by contrasting two noisy recordings: a positive enrollment containing the target and a negative enrollment without the target. A one-step flow decoder then reconstructs the target speech from the mixture, conditioned on these enrollments and an estimated mixing ratio. MR-Jitter, DualDSO, and distribution-skewed speaker sampling improve robustness and extraction quality.</p>
+    </section>
+
+    <section id="demo" class="section container demo">
+      <div class="section-heading demo-heading">
+        <div>
+          <h2>Audio demonstrations</h2>
+          <p>Compare the input enrollments and extracted speech under each speaker condition.</p>
+        </div>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-toolbar">
+          <div>
+            <span class="field-label">Mixture / enrollment speakers</span>
+            <div class="condition-tabs" role="group" aria-label="Speaker condition" id="demo-tabs"></div>
+          </div>
+          <div class="sample-control">
+            <label class="field-label" for="sample-select">Example</label>
+            <div class="sample-picker">
+              <select id="sample-select" aria-label="Select example">
+                <option value="1">Sample 01</option>
+                <option value="2">Sample 02</option>
+                <option value="3">Sample 03</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-context">
+          <span id="condition-label"></span>
+          <span class="context-right">
+            <span id="loaded-count">0 / 6 audio files</span>
+            <span class="divider-dot">·</span>
+            <span>16 kHz benchmark</span>
+          </span>
+        </div>
+
+        <div class="audio-layout">
+          <div class="input-tracks">
+            <div class="track-section-label">
+              <h3>Input signals</h3>
+              <span>Enrollment: 3 s · Mixture: 6 s</span>
+            </div>
+            <div id="input-tracks"></div>
+            <div class="input-explainer">
+              <span class="input-explainer-label">How to listen</span>
+              <p>Start with the mixture. Identify the target by comparing positive and negative enrollments, then listen to each reconstructed output against the ground truth.</p>
+            </div>
+          </div>
+
+          <div class="output-tracks">
+            <div class="track-section-label">
+              <h3>Extraction results</h3>
+              <label class="sync-label">
+                <input id="sync-position" type="checkbox" checked>
+                <span>Sync playback position</span>
+              </label>
+            </div>
+            <div id="output-tracks"></div>
+          </div>
+        </div>
+
+        <div class="demo-footer">
+          <span id="audio-status" role="status">Loading audio tracks…</span>
+          <span class="sample-path" id="sample-path"></span>
+        </div>
+      </div>
+
+      <p class="figure-note">Precomputed 16 kHz audio recordings hosted in this repository; enable Sync playback position to switch between models at the same timestamp.</p>
+    </section>
+
+    <section id="citation" class="section container citation">
+      <div class="section-heading">
+        <h2>BibTeX</h2>
+        <button type="button" class="outline-btn" id="copy-bib">Copy citation</button>
+      </div>
+      <pre id="bibtex">@misc{lee2026flowbasedtargetspeakerextraction,
+  title         = {Flow-Based Target Speaker Extraction with Positive and Negative Enrollments},
+  author        = {GaRam Lee and Jiseong Woo and Jaehyun Ahn and Heeseung Kim},
+  year          = {2026},
+  eprint        = {2612.45974},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SD},
+  url           = {https://arxiv.org/abs/2612.45974}
+}</pre>
+      <p class="figure-note">arXiv:2612.45974 (cs.SD) · Submitted to ICASSP 2027.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>PN-Flow TSE · University of Seoul</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
